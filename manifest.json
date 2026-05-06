@@ -1,0 +1,14 @@
+{
+  "name": "M3 & iOS Layout Grids",
+  "id": "m3-ios-layout-grids",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "capabilities": [],
+  "networkAccess": {
+    "allowedDomains": ["none"]
+  },
+  "documentAccess": "dynamic-page",
+  "permissions": []
+}

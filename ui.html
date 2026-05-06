@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, system-ui, sans-serif; background: #1e1e1e; color: #e0e0e0; padding: 14px; font-size: 12px; }
+    h1 { font-size: 14px; font-weight: 600; margin-bottom: 10px; color: #fff; }
+    .tabs { display: flex; gap: 2px; margin-bottom: 12px; background: #2a2a2a; border-radius: 6px; padding: 2px; }
+    .tab { flex: 1; padding: 7px 0; text-align: center; border-radius: 5px; cursor: pointer; font-size: 11px; font-weight: 500; border: none; background: transparent; color: #888; }
+    .tab.active { background: #0d99ff; color: #fff; }
+    .section { display: none; } .section.active { display: block; }
+    label { display: block; font-size: 11px; margin: 8px 0 4px; color: #aaa; }
+    select { width: 100%; padding: 7px 8px; border: 1px solid #444; border-radius: 5px; background: #2a2a2a; color: #eee; font-size: 11px; outline: none; }
+    .cb-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+    .cb-row input { accent-color: #0d99ff; }
+    .btn { width: 100%; padding: 9px; border: none; border-radius: 6px; background: #0d99ff; color: #fff; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    .btn:hover { background: #0b85e0; }
+    .spec-box { background: #2a2a2a; border: 1px solid #444; border-radius: 5px; padding: 8px; margin: 8px 0; font-size: 10px; color: #999; line-height: 1.5; }
+    .spec-box span { color: #0d99ff; }
+    .info { font-size: 10px; color: #777; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Layout Grids</h1>
+  <div class="tabs">
+    <div class="tab active" data-tab="m3">Material 3</div>
+    <div class="tab" data-tab="ios">iOS</div>
+  </div>
+
+  <div id="m3" class="section active">
+    <p class="info">M3 window size classes with 8dp baseline.</p>
+    <label>Size Class</label>
+    <select id="m3-bp">
+      <option value="compact">Compact (&lt;600dp)</option>
+      <option value="medium">Medium (600-839dp)</option>
+      <option value="expanded">Expanded (840-1199dp)</option>
+      <option value="large">Large (1200-1599dp)</option>
+      <option value="xlarge">Extra Large (1600dp+)</option>
+      <option value="all">All Classes</option>
+    </select>
+    <label>Grid Type</label>
+    <select id="m3-type">
+      <option value="column">Columns + 8dp Baseline</option>
+      <option value="square">Square (8dp)</option>
+      <option value="both">All Grids</option>
+    </select>
+    <div class="cb-row"><input type="checkbox" id="m3-frame" checked><label for="m3-frame">Create frame</label></div>
+    <div class="spec-box" id="m3-spec">4 cols, 16dp margin/gutter, 8dp baseline</div>
+    <button class="btn" id="m3-go">Apply Layout Guide</button>
+  </div>
+
+  <div id="ios" class="section">
+    <p class="info">HIG-compliant grids with 8pt baseline.</p>
+    <label>Device</label>
+    <select id="ios-bp">
+      <optgroup label="iPhone"><option value="iphone-15">iPhone 15 (393x852)</option><option value="iphone-15promax">iPhone 15 Pro Max (430x932)</option><option value="iphone-16promax">iPhone 16 Pro Max (440x956)</option></optgroup>
+      <optgroup label="iPad"><option value="ipad-air">iPad Air (820x1180)</option><option value="ipad-pro-13">iPad Pro 13" (1024x1366)</option></optgroup>
+      <option value="all-phones">All iPhones</option>
+      <option value="all-ipads">All iPads</option>
+    </select>
+    <label>Grid Type</label>
+    <select id="ios-type">
+      <option value="column">Columns + 8pt Baseline</option>
+      <option value="square">Square (8pt)</option>
+      <option value="both">All Grids</option>
+    </select>
+    <div class="cb-row"><input type="checkbox" id="ios-frame" checked><label for="ios-frame">Create frame</label></div>
+    <div class="spec-box" id="ios-spec">4 cols, 16pt margin/gutter, 8pt baseline</div>
+    <button class="btn" id="ios-go">Apply Layout Guide</button>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+      t.classList.add('active'); document.getElementById(t.dataset.tab).classList.add('active');
+    });
+
+    const send = (msg) => parent.postMessage({ pluginMessage: msg }, '*');
+
+    document.getElementById('m3-go').onclick = () => send({
+      type: 'apply-grid', platform: 'm3',
+      breakpoint: document.getElementById('m3-bp').value,
+      layoutType: document.getElementById('m3-type').value,
+      createFrame: document.getElementById('m3-frame').checked
+    });
+
+    document.getElementById('ios-go').onclick = () => send({
+      type: 'apply-grid', platform: 'ios',
+      breakpoint: document.getElementById('ios-bp').value,
+      layoutType: document.getElementById('ios-type').value,
+      createFrame: document.getElementById('ios-frame').checked
+    });
+  </script>
+</body>
+</html>
